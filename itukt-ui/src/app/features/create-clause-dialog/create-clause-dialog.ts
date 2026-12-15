@@ -1,21 +1,20 @@
 import { CdkTextareaAutosize } from "@angular/cdk/text-field";
+import { HttpErrorResponse } from "@angular/common/http";
 import { Component, inject } from "@angular/core";
-import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from "@angular/forms";
-import { DslTooltip } from "src/app/shared/dsl-tooltip/dsl-tooltip";
+import { FormBuilder, FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
 import { MatDialogActions, MatDialogContent, MatDialogRef, MatDialogTitle } from "@angular/material/dialog";
 import { MatFormFieldModule } from "@angular/material/form-field";
+import { MatIconModule } from "@angular/material/icon";
 import { MatInputModule } from "@angular/material/input";
 import { MatProgressSpinner } from "@angular/material/progress-spinner";
-import { ClauseDialogService } from "src/app/services/clause-dialog-service";
+import { DetailedError, DslOutput } from "@api/model/models";
 import { ClauseService } from "src/app/services/clause-service";
-import { HttpErrorResponse } from "@angular/common/http";
+import { ConfirmationDialogService } from "src/app/services/confirmation-dialog-service";
 import { ClauseValidators } from "src/app/shared/clause-validators";
 import { DrugsCountChip } from "src/app/shared/drugs-count-chip/drugs-count-chip";
-import { ConfirmationDialogService } from "src/app/services/confirmation-dialog-service";
-import { DetailedError, DslOutput } from "@api/model/models";
 import { DslBuilder } from "src/app/shared/dsl-builder/dsl-builder";
-import { MatIconModule } from "@angular/material/icon";
+import { DslTooltip } from "src/app/shared/dsl-tooltip/dsl-tooltip";
 
 @Component({
     selector: 'create-clause-dialog',
@@ -41,7 +40,6 @@ import { MatIconModule } from "@angular/material/icon";
 export class CreateClauseDialog {
     private service = inject(ClauseService);
     private fb = inject(FormBuilder)
-    private clauseDialogService = inject(ClauseDialogService);
     private confirmationDialogService = inject(ConfirmationDialogService);
 
     readonly dialogRef = inject(MatDialogRef<CreateClauseDialog>);
@@ -109,7 +107,6 @@ export class CreateClauseDialog {
     onCreateSuccess(draft: DslOutput) {
         this.dialogRef.close();
         this.loading = false;
-        this.clauseDialogService.open(draft);
     }
 
     openConfirmDialog() {
