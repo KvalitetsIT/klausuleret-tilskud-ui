@@ -84,7 +84,7 @@ export class CreateClauseDialog {
 
     tryCreate(skipValidation: boolean) {
         const { name, dsl, error } = this.form.value;
-        return this.service.createClause({ name: name ?? '', dsl: dsl ?? '', error: error ?? '' }, skipValidation);
+        return this.service.createClause({ name: name ?? '', dsl: dsl ?? '', errorMessage: error ?? '' }, skipValidation);
     }
 
     create() {

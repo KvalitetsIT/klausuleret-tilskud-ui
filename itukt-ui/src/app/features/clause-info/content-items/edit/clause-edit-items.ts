@@ -43,7 +43,7 @@ export class ClauseEditItems {
     ngOnInit() {
         this.form = this.fb.group({
             dsl: [this.clause.dsl, this.requiredValidator.validator],
-            error: [this.clause.error, 
+            error: [this.clause.errorMessage, 
                 [
                     this.requiredValidator.validator, 
                     this.errorLengthValidator.validator
@@ -55,8 +55,8 @@ export class ClauseEditItems {
     save(skipValidation: boolean): Observable<DslOutput> {
         const { dsl, error } = this.form.value;
         return this.clause.status == 'DRAFT'
-            ? this.service.updateDraftClause(this.clause.name, { dsl: dsl ?? '', error: error ?? '' }, skipValidation)
-            : this.service.createClause({ name: this.clause.name, dsl: dsl ?? '', error: error ?? '' }, skipValidation);
+            ? this.service.updateDraftClause(this.clause.name, { dsl: dsl ?? '', errorMessage: error ?? '' }, skipValidation)
+            : this.service.createClause({ name: this.clause.name, dsl: dsl ?? '', errorMessage: error ?? '' }, skipValidation);
     }
 
     editModeOnOff() {
